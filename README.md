@@ -2,7 +2,11 @@
 
 Este projeto é a aplicação **front-end** do sistema de cadastro de livros **AppLivro**, desenvolvida em **Angular**. A aplicação consome a API do projeto **ApiLivro**, sendo responsável pela interface de usuário para cadastro, listagem, edição e remoção de livros.
 
-Para rodar a aplicação, é necessário ter o **Node.js** instalado na máquina (versão LTS recomendada). Após instalar o Node, abra o terminal na pasta do projeto e instale as dependências executando:
+## Tecnologias
+- Angular 16
+- Node.js 18 LTS
+
+Para rodar a aplicação, é necessário ter o **Node.js** instalado na máquina. Após instalar o Node, abra o terminal na pasta do projeto e instale as dependências executando:
 
 npm install
 
