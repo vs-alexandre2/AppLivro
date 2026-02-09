@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { TarefaService } from './tarefa-service.service';
+import { LivroService } from './livro-service.service';
 
-describe('TarefaServiceService', () => {
-  let service: TarefaService;
+describe('LivroServiceService', () => {
+  let service: LivroService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(TarefaService);
+    service = TestBed.inject(LivroService);
   });
 
   it('should be created', () => {

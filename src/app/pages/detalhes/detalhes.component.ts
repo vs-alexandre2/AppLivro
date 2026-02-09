@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { TarefaService } from 'src/app/services/tarefa-service.service';
-import { Tarefa } from 'src/app/models/Tarefas';
+import { LivroService } from 'src/app/services/livro-service.service';
+import { Livro } from 'src/app/models/Livros';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -10,10 +10,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class DetalhesComponent implements OnInit{
 
-   Tarefa?: Tarefa;
+   Livro?: Livro;
    id!:number;
 
-  constructor(private TarefaService: TarefaService, private route: ActivatedRoute, private router : Router) {
+  constructor(private LivroService: LivroService, private route: ActivatedRoute, private router : Router) {
 
   }
 
@@ -21,13 +21,11 @@ export class DetalhesComponent implements OnInit{
 
       this.id =  Number(this.route.snapshot.paramMap.get("id"));
 
-      this.TarefaService.GetTarefa( this.id).subscribe((data) => {
+      this.LivroService.GetLivro( this.id).subscribe((data) => {
          const dados = data.dados;
-         dados.dataInicio = new Date(dados.dataInicio!).toLocaleDateString("pt-BR");
-         dados.dataConclusao = new Date(dados.dataConclusao!).toLocaleDateString("pt-BR");
-         dados.situacao = dados.situacao;
+         dados.genero = dados.genero;
 
-         this.Tarefa = dados;
+         this.Livro = dados;
       });
   }
 }

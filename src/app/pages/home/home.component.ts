@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { TarefaService } from 'src/app/services/tarefa-service.service';
-import { Tarefa } from '../../models/Tarefas';
+import { LivroService } from 'src/app/services/livro-service.service';
+import { Livro } from '../../models/Livros';
 import { ExcluirComponent } from '../../components/excluir/excluir.component'
 import { MatDialog } from '@angular/material/dialog';
 
@@ -11,36 +11,29 @@ import { MatDialog } from '@angular/material/dialog';
 })
 export class HomeComponent implements OnInit{
 
-  Tarefas: Tarefa[] = [];
-  TarefasGeral: Tarefa[] = [];
-  columnsToDisplay = ['Nome', 'Situação', 'Início', 'Conclusão', 'Responsável', 'Ações', 'Excluir'];
+  Livros: Livro[] = [];
+  LivrosGeral: Livro[] = [];
+  columnsToDisplay = ['Livro', 'Gênero', 'Autor', 'Ações', 'Excluir'];
 
 
-  constructor(private TarefaService : TarefaService, public matDialog: MatDialog) { }
+  constructor(private LivroService : LivroService, public matDialog: MatDialog) { }
 
 
   ngOnInit(): void {
-    this.TarefaService.GetTarefas().subscribe((data) => {
+    this.LivroService.GetLivros().subscribe((data) => {
       const dados = data.dados;
-       dados.map((item) => {
-         item.dataInicio = new Date(item.dataInicio!).toLocaleDateString('pt-BE');
-         item.dataConclusao = new Date(item.dataConclusao!).toLocaleDateString('pt-BE');
-       });
-
-      this.TarefasGeral = dados;
-      this.Tarefas = dados;
-
+      this.LivrosGeral = dados;
+      this.Livros = dados;
     })
   }
-
 
 
   search(event : Event){
     const target = event.target as HTMLInputElement;
     const value = target.value.toLowerCase();
 
-    this.Tarefas = this.TarefasGeral.filter(Tarefa => {
-      return Tarefa.nome.toLowerCase().includes(value);
+    this.Livros = this.LivrosGeral.filter(Livro => {
+      return Livro.livro.toLowerCase().includes(value);
     })
   }
 

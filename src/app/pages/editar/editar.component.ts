@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Tarefa } from 'src/app/models/Tarefas';
-import { TarefaService } from 'src/app/services/tarefa-service.service';
+import { Livro } from 'src/app/models/Livros';
+import { LivroService } from 'src/app/services/livro-service.service';
 
 @Component({
   selector: 'app-editar',
@@ -11,25 +11,25 @@ import { TarefaService } from 'src/app/services/tarefa-service.service';
 export class EditarComponent implements OnInit{
 
   btnAcao = "Editar";
-  btnTitulo = "Editar Tarefa";
-  Tarefa!: Tarefa;
+  btnTitulo = "Editar Livro";
+  Livro!: Livro;
 
-  constructor(private TarefaService : TarefaService, private router :Router,  private route : ActivatedRoute) {
+  constructor(private LivroService : LivroService, private router :Router,  private route : ActivatedRoute) {
 
 
   }
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.TarefaService.GetTarefa(id).subscribe((data) => {
-        this.Tarefa = data.dados;
+    this.LivroService.GetLivro(id).subscribe((data) => {
+        this.Livro = data.dados;
 
     });
   }
 
-  async editTarefa(Tarefa : Tarefa){
+  async editLivro(Livro : Livro){
 
-      this.TarefaService.EditTarefa(Tarefa).subscribe(data => {
+      this.LivroService.EditLivro(Livro).subscribe(data => {
         this.router.navigate(['/']);
       });
 

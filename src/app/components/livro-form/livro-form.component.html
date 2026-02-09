@@ -1,0 +1,59 @@
+
+
+
+<mat-card>
+    <h1>{{btnTitulo}}</h1>
+
+  <form  [formGroup]="LivroForm" (ngSubmit)="submit()" #formDir="ngForm">
+  <input type="hidden" value="" formControlName="id">
+
+  <div class="input-box">
+    <mat-form-field>
+      <mat-label>Livro:</mat-label>
+      <input matInput id="livro" type="text" class="form-control text-dark" maxlength="40" formControlName="livro" placeholder="Insira o nome do livro!" required >
+    </mat-form-field>
+  </div>
+
+  <div  class="input-box">
+    <mat-form-field>
+      <mat-label>Autor:</mat-label>
+         <input matInput id="autor" type="text" class="form-control  text-dark" maxlength="20" formControlName="autor" placeholder="Insira o nome do autor!" required>
+     </mat-form-field>
+  </div>
+
+  <mat-form-field>
+    <mat-label>Gênero</mat-label>
+    <mat-select id="genero" class="form-select"  formControlName="genero" required>
+      <mat-option value="Aventura">Aventura</mat-option>
+      <mat-option value="Drama">Drama</mat-option>
+      <mat-option value="Suspense">Suspense</mat-option>
+      <mat-option value="Romance">Romance</mat-option>
+      <mat-option value="Biografia">Biografia</mat-option>
+      <mat-option value="Tecnologia">Tecnologia</mat-option>
+      <mat-option value="Autoajuda">Autoajuda</mat-option>
+      <mat-option value="Outros">Outros</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+
+
+
+<div  class="btn-box">
+    <button type="submit" class="btn btn-success w-50" [disabled]="!LivroForm.valid"  mat-raised-button color="primary" >{{btnAcao}}</button>
+    <button class="btn btn-primary w-50" routerLink=""   mat-raised-button >Voltar</button>
+</div>
+
+<br>
+<div *ngIf="LivroForm.get('livro')?.errors?.['required'] && LivroForm.get('livro')?.touched">
+  <font color="red">Nome do livro obrigatório!</font>
+</div>
+<div *ngIf="LivroForm.get('autor')?.errors && LivroForm.get('autor')?.touched">
+  <font color="red">Autor obrigatório!</font>
+</div>
+<div *ngIf="LivroForm.get('genero')?.errors && LivroForm.get('genero')?.touched">
+  <font color="red">Gênero inválido!</font>
+</div>
+
+</form>
+
+</mat-card>

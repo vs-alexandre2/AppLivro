@@ -1,56 +1,46 @@
 <mat-card>
 
-  <div class="Tarefa-box" >
-    <button routerLink="cadastro" mat-raised-button color="primary">Cadastrar nova tarefa</button>
+  <div class="Livro-box" >
+    <button routerLink="cadastro" mat-raised-button color="primary">Cadastrar novo livro</button>
     <div class="input-box">
       <mat-form-field>
         <mat-label>Procurar:</mat-label>
-        <input matInput type="text" placeholder="Qual registro está buscando?" (input)="search($event)">
+        <input matInput type="text" placeholder="Qual livro está buscando?" (input)="search($event)">
       </mat-form-field>
     </div>
 </div>
 
 
 
-  <table mat-table [dataSource]="Tarefas" class="mat-elevation-z8">
-    <ng-container matColumnDef="Nome">
-      <th mat-header-cell *matHeaderCellDef>Nome</th>
-      <td mat-cell *matCellDef="let Tarefa"> {{Tarefa.nome}} </td>
+  <table mat-table [dataSource]="Livros" class="mat-elevation-z8">
+    <ng-container matColumnDef="Livro">
+      <th mat-header-cell *matHeaderCellDef>Livro</th>
+      <td mat-cell *matCellDef="let Livro"> {{Livro.livro}} </td>
     </ng-container>
 
-    <ng-container matColumnDef="Situação">
-      <th mat-header-cell *matHeaderCellDef>Situação</th>
-      <td mat-cell *matCellDef="let Tarefa"> {{Tarefa.situacao}} </td>
+    <ng-container matColumnDef="Gênero">
+      <th mat-header-cell *matHeaderCellDef>Gênero</th>
+      <td mat-cell *matCellDef="let Livro"> {{Livro.genero}} </td>
     </ng-container>
 
-    <ng-container matColumnDef="Início">
-      <th mat-header-cell *matHeaderCellDef>Início</th>
-      <td mat-cell *matCellDef="let Tarefa"> {{Tarefa.dataInicio}} </td>
-    </ng-container>
-
-    <ng-container matColumnDef="Conclusão">
-      <th mat-header-cell *matHeaderCellDef>Conclusão</th>
-      <td mat-cell *matCellDef="let Tarefa"> {{Tarefa.dataConclusao}} </td>
-    </ng-container>
-
-    <ng-container matColumnDef="Responsável">
-      <th mat-header-cell *matHeaderCellDef>Responsável</th>
-      <td mat-cell *matCellDef="let Tarefa"> {{Tarefa.responsavel}} </td>
+    <ng-container matColumnDef="Autor">
+      <th mat-header-cell *matHeaderCellDef>Autor</th>
+      <td mat-cell *matCellDef="let Livro"> {{Livro.autor}} </td>
     </ng-container>
 
     <ng-container matColumnDef="Ações">
       <th mat-header-cell *matHeaderCellDef></th>
-      <td mat-cell *matCellDef="let Tarefa">
-        <a  routerLink="editar/{{Tarefa.id}}" mat-raised-button color="primary">Editar</a>
-        <a  routerLink="detalhes/{{Tarefa.id}}"  mat-raised-button>Detalhes</a>
+      <td mat-cell *matCellDef="let Livro">
+        <a  routerLink="editar/{{Livro.id}}" mat-raised-button color="primary">Editar</a>
+        <a  routerLink="detalhes/{{Livro.id}}"  mat-raised-button>Detalhes</a>
       </td>
     </ng-container>
 
     <ng-container matColumnDef="Excluir">
       <th mat-header-cell *matHeaderCellDef></th>
-      <td mat-cell *matCellDef="let Tarefa">
+      <td mat-cell *matCellDef="let Livro">
         <mat-dialog-actions>
-          <a  (click)="openDialog(Tarefa.id)"  mat-raised-button color="warn">Excluir</a>
+          <a  (click)="openDialog(Livro.id)"  mat-raised-button color="warn">Excluir</a>
         </mat-dialog-actions>
       </td>
   </ng-container>

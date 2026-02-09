@@ -2,53 +2,32 @@
 <mat-card>
 
   <div >
-      <h1 class="text-light">Detalhes da Tarefa</h1>
+      <h1 class="text-light">Detalhes do Livro</h1>
   </div>
 
-<div *ngIf="Tarefa">
+<div *ngIf="Livro">
 
 <form  >
 
 
 <div class="input-box">
   <mat-form-field>
-    <mat-label>Nome:</mat-label>
-   <input matInput type="text" class="form-control text-dark" value="{{Tarefa.nome}}" disabled>
+    <mat-label>Livro:</mat-label>
+   <input matInput type="text" class="form-control text-dark" value="{{Livro.livro}}" disabled>
     </mat-form-field>
 </div>
 
 <div  class="input-box">
   <mat-form-field>
-    <mat-label>Descrição:</mat-label>
-    <input matInput type="text" class="form-control  text-dark" value="{{Tarefa.descricao}}" disabled>
+    <mat-label>Autor:</mat-label>
+    <input matInput type="text" class="form-control  text-dark" value="{{Livro.autor}}" disabled>
     </mat-form-field>
 </div>
 
 <div  class="input-box">
   <mat-form-field>
-    <mat-label>Responsável:</mat-label>
-    <input matInput type="text" class="form-control  text-dark" value="{{Tarefa.responsavel}}" disabled>
-    </mat-form-field>
-</div>
-
-<div  class="input-box">
-  <mat-form-field>
-    <mat-label>Data de Início:</mat-label>
-    <input matInput type="text" class="form-control  text-dark" value="{{Tarefa.dataInicio}}" disabled>
-    </mat-form-field>
-</div>
-
-<div  class="input-box">
-  <mat-form-field>
-    <mat-label>Data de Conclusão:</mat-label>
-    <input matInput type="text" class="form-control  text-dark" value="{{Tarefa.dataConclusao}}" disabled>
-    </mat-form-field>
-</div>
-
-<div  class="input-box">
-  <mat-form-field>
-    <mat-label>Situação:</mat-label>
-    <input matInput type="text" class="form-control  text-dark" value="{{Tarefa.situacao}}" disabled>
+    <mat-label>Gênero:</mat-label>
+    <input matInput type="text" class="form-control  text-dark" value="{{Livro.genero}}" disabled>
     </mat-form-field>
 </div>
 

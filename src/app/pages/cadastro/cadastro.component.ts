@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Tarefa } from 'src/app/models/Tarefas';
-import { TarefaService } from 'src/app/services/tarefa-service.service';
+import { Livro } from 'src/app/models/Livros';
+import { LivroService } from 'src/app/services/livro-service.service';
 
 @Component({
   selector: 'app-cadastro',
@@ -12,17 +12,17 @@ import { TarefaService } from 'src/app/services/tarefa-service.service';
 export class CadastroComponent implements OnInit {
 
   btnAcao = "Cadastrar";
-  btnTitulo = "Cadastrar Tarefa";
+  btnTitulo = "Cadastrar Livro";
 
-  constructor(private TarefaService : TarefaService, private router: Router) {
+  constructor(private LivroService : LivroService, private router: Router) {
   }
 
   ngOnInit(): void {
   }
 
-  createTarefa(Tarefa: Tarefa){
+  createLivro(Livro: Livro){
 
-       this.TarefaService.CreateTarefa(Tarefa).subscribe((data) => {
+       this.LivroService.CreateLivro(Livro).subscribe((data) => {
           this.router.navigate(['/']);
        })
   }
